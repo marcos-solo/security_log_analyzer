@@ -1,0 +1,17 @@
+{
+  "source": "sample_logs\\windows-events.csv",
+  "generated_at": "2026-12-28T12:11:25.109432+00:00",
+  "record_count": 3,
+  "finding_count": 1,
+  "findings": [
+    {
+      "severity": "critical",
+      "title": "Suspicious process execution",
+      "description": "1 process event(s) use temporary paths or encoded PowerShell",
+      "count": 1,
+      "evidence": [
+        "{\"timecreated\": \"2026-12-28T13:32:00Z\", \"eventid\": \"4688\", \"targetusername\": \"System\", \"ipaddress\": \"\", \"processname\": \"powershell.exe\", \"commandline\": \"powershell.exe -enc ZQBjAGgAbwA=\"}"
+      ]
+    }
+  ]
+}

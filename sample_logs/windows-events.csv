@@ -1,0 +1,4 @@
+TimeCreated,EventID,TargetUserName,IpAddress,ProcessName,CommandLine
+2026-12-28T13:30:00Z,4625,administrator,192.0.2.44,,
+2026-12-28T13:31:00Z,4624,alice,198.51.100.2,,
+2026-12-28T13:32:00Z,4688,System,,"powershell.exe","powershell.exe -enc ZQBjAGgAbwA="

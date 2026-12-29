@@ -1,0 +1,47 @@
+{
+  "source": "sample_logs\\events.jsonl",
+  "generated_at": "2026-12-28T10:50:16.672300+00:00",
+  "record_count": 3,
+  "finding_count": 4,
+  "findings": [
+    {
+      "severity": "medium",
+      "title": "Account used from multiple IP addresses",
+      "description": "Account alice had successful activity from 2 source IPs",
+      "count": 2,
+      "evidence": [
+        "198.51.100.2",
+        "203.0.113.8"
+      ]
+    },
+    {
+      "severity": "low",
+      "title": "Login outside normal hours",
+      "description": "3 successful login(s) occurred between 22:00 and 06:00",
+      "count": 3,
+      "evidence": [
+        "{\"timestamp\":\"2026-01-01T23:30:00Z\",\"source_ip\":\"198.51.100.2\",\"username\":\"alice\",\"action\":\"login\",\"result\":\"success\",\"process\":\"ssh\"}",
+        "{\"timestamp\":\"2026-01-02T01:30:00Z\",\"source_ip\":\"203.0.113.8\",\"username\":\"alice\",\"action\":\"login\",\"result\":\"success\",\"process\":\"ssh\"}",
+        "{\"timestamp\":\"2026-01-02T02:00:00Z\",\"source_ip\":\"203.0.113.8\",\"username\":\"root\",\"action\":\"sudo\",\"result\":\"success\",\"process\":\"powershell.exe -enc ZQBjAGgAbwA=\"}"
+      ]
+    },
+    {
+      "severity": "high",
+      "title": "Privilege or account change activity",
+      "description": "1 event(s) mention privileged access or account changes",
+      "count": 1,
+      "evidence": [
+        "{\"timestamp\":\"2026-01-02T02:00:00Z\",\"source_ip\":\"203.0.113.8\",\"username\":\"root\",\"action\":\"sudo\",\"result\":\"success\",\"process\":\"powershell.exe -enc ZQBjAGgAbwA=\"}"
+      ]
+    },
+    {
+      "severity": "critical",
+      "title": "Suspicious process execution",
+      "description": "1 process event(s) use temporary paths or encoded PowerShell",
+      "count": 1,
+      "evidence": [
+        "{\"timestamp\":\"2026-01-02T02:00:00Z\",\"source_ip\":\"203.0.113.8\",\"username\":\"root\",\"action\":\"sudo\",\"result\":\"success\",\"process\":\"powershell.exe -enc ZQBjAGgAbwA=\"}"
+      ]
+    }
+  ]
+}
